@@ -6,7 +6,7 @@ reference/
 cursor-mac*
 
 # data & artifacts
-data/
+/data/
 runs/
 tensors/
 *.pt
