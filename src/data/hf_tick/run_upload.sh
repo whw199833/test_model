@@ -24,7 +24,7 @@ for attempt in $(seq 1 50); do
   echo "=== attempt $attempt $(date '+%F %T')"
   ensure_net
   caffeinate -i "$PY" "$HERE/upload.py" --staging ~/hf_staging/cn-futures-tick \
-      --token-file "$REPO_ROOT/token.json" --all --workers 4 && { echo "=== DONE $(date '+%F %T')"; exit 0; }
+      --token-file "$REPO_ROOT/token.json" --all --workers 4 --xet-batch 2 && { echo "=== DONE $(date '+%F %T')"; exit 0; }
   echo "=== failed (exit $?), retry in 60s"; sleep 60
 done
 echo "=== GAVE UP"; exit 1
