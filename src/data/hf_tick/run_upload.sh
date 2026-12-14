@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Long-running resumable upload of ~/hf_staging/cn-futures-tick to HF via the HK tunnel.
 # Keeps the Mac awake, re-establishes the SSH SOCKS tunnel + pproxy, retries on failure.
-#   nohup bash run_upload.sh > ~/hf_staging/upload.log 2>&1 &
+#   nohup bash run_upload.sh >> ~/hf_staging/upload.log 2>&1 &
 REPO_ROOT="/Users/haowenwang/Library/CloudStorage/OneDrive-个人/repo"
 HERE="$REPO_ROOT/financial_foundation_model/src/data/hf_tick"
 PROXY="$REPO_ROOT/financial_foundation_model/link/hk_proxy.sh"

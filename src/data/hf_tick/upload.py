@@ -30,6 +30,8 @@ def main():
     g.add_argument("--pilot", action="store_true")
     g.add_argument("--all", action="store_true")
     p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--xet-batch", type=int, default=8,
+                   help="files per xet pre-upload batch (hub default 256 = no progress/commit for hours)")
     a = p.parse_args()
 
     api = HfApi(token=json.loads(a.token_file.read_text())["hf_org_token"])
@@ -46,6 +48,8 @@ def main():
         files = api.list_repo_files(a.repo, repo_type="dataset")
         print(f"{len(files)} files in repo:", files)
     else:
+        import huggingface_hub._upload_large_folder as ulf
+        ulf.UPLOAD_BATCH_SIZE_XET = a.xet_batch
         api.upload_large_folder(
             repo_id=a.repo, repo_type="dataset", folder_path=staging,
             allow_patterns=["README.md", "meta/*", "raw/**/*.zip"],
